@@ -2,19 +2,26 @@
 
 Unity 6000.5.10f1 - Universal 2D
 
-Open `Assets/Scenes/MyGame.unity`.
+Open `Assets/Scenes/MyGame.unity` and press Play.
 
-This assignment setup includes:
-- A flat-top hexagon named `Obstacle` at (0, 0, 0).
-- Four square sprite borders grouped under `Borders`.
-- An orthographic camera with Size 7.5 and a solid background.
-- A playfield designed for a 16:9 Game view.
-- Template assets and editor setup tools organized inside `Assets/Settings`.
+## Flying obstacle prefab (3.1.2)
 
-The obstacle is static at this stage, as required by the environment setup lesson. Physics movement is added in later lessons.
+- Four linked instances of `Assets/Prefabs/Obstacle.prefab`, grouped under `Obstacles`.
+- Different positions, rotations, and sizes for each instance.
+- Dynamic Rigidbody2D components with Gravity Scale 1.
+- PolygonCollider2D shapes that match the hexagon sprites.
+- BoxCollider2D components on all four borders.
+- `Assets/Materials/PhysMat_Bouncy.physicsMaterial2D`: Bounciness 1, Friction 0, applied to the obstacle colliders.
+- `Assets/Scripts/ObstacleController.cs`: matching class name and the required purpose, object, author, and date header. Random size and speed behavior is reserved for the next lesson.
 
-A scene preview is saved in `Evidence/MyGame.png`.
+The obstacles fall and bounce independently. Changing Gravity Scale to 0 during Play mode preserves existing motion but removes downward acceleration. Stopping Play mode restores the saved Gravity Scale of 1.
 
-## Editor layout
+## Scene and layout (3.1.1)
+
+The scene has an orthographic camera with Size 7.5, a solid background, and four screen borders under `Borders`.
 
 Use Window > Layouts > Load Layout from File and choose `EditorLayout.wlt`. It places Project in one-column view below Hierarchy, keeps Scene above Game, and selects 16:9 Aspect.
+
+## Verification
+
+Use Sprite Flight > Validate flying obstacle physics to run the Play-mode checks. Results are saved in `Evidence/PhysicsValidation.txt`. Scene images are in `Evidence/MyGame.png` and `Evidence/PhysicsPlayMode.png`.

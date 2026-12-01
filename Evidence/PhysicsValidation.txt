@@ -1,0 +1,42 @@
+PASS: Four obstacles grouped under Obstacles
+PASS: Reusable Obstacle prefab saved in Assets/Prefabs
+PASS: Obstacle links to the shared prefab
+PASS: Obstacle has normal dynamic 2D gravity
+PASS: Obstacle has a fitted polygon collider
+PASS: Obstacle has ObstacleController
+PASS: Obstacle (1) links to the shared prefab
+PASS: Obstacle (1) has normal dynamic 2D gravity
+PASS: Obstacle (1) has a fitted polygon collider
+PASS: Obstacle (1) has ObstacleController
+PASS: Obstacle (2) links to the shared prefab
+PASS: Obstacle (2) has normal dynamic 2D gravity
+PASS: Obstacle (2) has a fitted polygon collider
+PASS: Obstacle (2) has ObstacleController
+PASS: Obstacle (3) links to the shared prefab
+PASS: Obstacle (3) has normal dynamic 2D gravity
+PASS: Obstacle (3) has a fitted polygon collider
+PASS: Obstacle (3) has ObstacleController
+PASS: Border_Bottom has a solid BoxCollider2D
+PASS: Border_Top has a solid BoxCollider2D
+PASS: Border_Left has a solid BoxCollider2D
+PASS: Border_Right has a solid BoxCollider2D
+PASS: Bouncy material uses bounce 1 and friction 0
+PASS: Prefab collider uses the shared physics material
+PASS: Script header includes purpose, target, author, and date before using UnityEngine
+PASS: Obstacle falls under gravity in Play mode
+PASS: Obstacle rebounds in Play mode
+PASS: Obstacle (1) falls under gravity in Play mode
+PASS: Obstacle (1) rebounds in Play mode
+PASS: Obstacle (2) falls under gravity in Play mode
+PASS: Obstacle (2) rebounds in Play mode
+PASS: Obstacle (3) falls under gravity in Play mode
+PASS: Obstacle (3) rebounds in Play mode
+PASS: All four independent bodies remain inside the borders for five seconds
+PASS: Without material, the obstacle lands and stops
+PASS: With material, the same drop rebounds instead of stopping
+PASS: Zero gravity preserves existing downward motion without accelerating it
+PASS: Rebounds from right boundary without passing through
+PASS: Rebounds from left boundary without passing through
+PASS: Rebounds from top boundary without passing through
+PASS: Rebounds from bottom boundary without passing through
+RESULT: PASS
