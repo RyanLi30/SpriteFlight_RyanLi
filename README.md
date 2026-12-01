@@ -14,3 +14,7 @@ This assignment setup includes:
 The obstacle is static at this stage, as required by the environment setup lesson. Physics movement is added in later lessons.
 
 A scene preview is saved in `Evidence/MyGame.png`.
+
+## Editor layout
+
+Use Window > Layouts > Load Layout from File and choose `EditorLayout.wlt`. It places Project in one-column view below Hierarchy, keeps Scene above Game, and selects 16:9 Aspect.

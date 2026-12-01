@@ -98,12 +98,12 @@ public static class SpriteFlightSetup
         Require(camera != null && camera.orthographic && Mathf.Approximately(camera.orthographicSize, 7.5f), "Orthographic camera size 7.5");
         Require(camera.clearFlags == CameraClearFlags.SolidColor, "Solid background");
         var obstacle = GameObject.Find("Obstacle");
-        Require(obstacle != null && obstacle.transform.position == Vector3.zero && obstacle.GetComponent<SpriteRenderer>().sprite.name.Contains("HexagonFlatTop"), "Flat-top hexagon centered at origin");
+        Require(obstacle != null && obstacle.transform.position == Vector3.zero && AssetDatabase.GetAssetPath(obstacle.GetComponent<SpriteRenderer>().sprite).EndsWith("HexagonFlatTop.png"), "Flat-top hexagon centered at origin");
         var borders = GameObject.Find("Borders");
         Require(borders != null && borders.transform.childCount == 4, "Four grouped borders");
         foreach (var name in new[] { "Bottom", "Top", "Left", "Right" })
             Require(borders.transform.Find("Border_" + name)?.GetComponent<SpriteRenderer>() != null, "Border_" + name);
-        Require(UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Length == 5, "Five 2D sprites");
+        Require(UnityEngine.Object.FindObjectsByType<SpriteRenderer>().Length == 5, "Five 2D sprites");
         Require(AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/SampleScene.unity") == null, "Unused sample scene removed");
         Debug.Log("SPRITE_FLIGHT_VALIDATION_PASS");
     }
