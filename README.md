@@ -4,24 +4,31 @@ Unity 6000.5.10f1 - Universal 2D
 
 Open `Assets/Scenes/MyGame.unity` and press Play.
 
-## Flying obstacle prefab (3.1.2)
+## Obstacle Controller (3.1.3)
 
-- Four linked instances of `Assets/Prefabs/Obstacle.prefab`, grouped under `Obstacles`.
-- Different positions, rotations, and sizes for each instance.
-- Dynamic Rigidbody2D components with Gravity Scale 1.
-- PolygonCollider2D shapes that match the hexagon sprites.
-- BoxCollider2D components on all four borders.
-- `Assets/Materials/PhysMat_Bouncy.physicsMaterial2D`: Bounciness 1, Friction 0, applied to the obstacle colliders.
-- `Assets/Scripts/ObstacleController.cs`: matching class name and the required purpose, object, author, and date header. Random size and speed behavior is reserved for the next lesson.
+Each of the four obstacle prefab instances starts with a new random size and movement direction. Stopping and starting Play mode generates new values.
 
-The obstacles fall and bounce independently. Changing Gravity Scale to 0 during Play mode preserves existing motion but removes downward acceleration. Stopping Play mode restores the saved Gravity Scale of 1.
+`Assets/Scripts/ObstacleController.cs` follows the lesson:
+- Four private fields with Inspector sliders, tooltips, and a header.
+- Size limits: 0.5 to 2. Speed settings: 50 to 150.
+- `Start()` gets the object's Rigidbody2D and calls `RandomizeFields()`.
+- `RandomizeFields()` sets a uniform random scale, chooses a random 2D direction, and applies force once.
+- Gravity Scale is 0 so obstacles float and rebound from the borders.
 
-## Scene and layout (3.1.1)
+The speed settings control the starting force; they do not directly set a fixed velocity.
 
-The scene has an orthographic camera with Size 7.5, a solid background, and four screen borders under `Borders`.
+## Question 24 video
 
-Use Window > Layouts > Load Layout from File and choose `EditorLayout.wlt`. It places Project in one-column view below Hierarchy, keeps Scene above Game, and selects 16:9 Aspect.
+`Evidence/ObstacleControllerGameplay.mp4` is an 8-second, 1280 x 720, 30 fps H.264 video captured from actual Unity Play-mode gameplay. It shows different obstacle sizes and directions.
 
-## Verification
+`Evidence/ObstacleControllerValidation.txt` records the checks, including random sizes, different directions, motion, staying inside the borders, and new random values on a second Play run.
 
-Use Sprite Flight > Validate flying obstacle physics to run the Play-mode checks. Results are saved in `Evidence/PhysicsValidation.txt`. Scene images are in `Evidence/MyGame.png` and `Evidence/PhysicsPlayMode.png`.
+To make a new recording, use Sprite Flight > Prepare randomized obstacle scene, then Sprite Flight > Record randomized obstacle gameplay (8 seconds). The recording helper saves PNG frames under `Temp/ObstacleRecording/frames`; those temporary files are ignored by Git. The submitted MP4 was encoded from those gameplay frames.
+
+## Earlier assignments
+
+The scene contains four linked `Assets/Prefabs/Obstacle.prefab` instances under `Obstacles`, with matching polygon colliders. All four borders under `Borders` have BoxCollider2D components. `Assets/Materials/PhysMat_Bouncy.physicsMaterial2D` uses Bounciness 1 and Friction 0.
+
+The older `Evidence/PhysicsValidation.txt` and `Evidence/PhysicsPlayMode.png` document the previous gravity-and-bounce lesson (3.1.2), when Gravity Scale was 1. The current floating-obstacle lesson uses Gravity Scale 0.
+
+The camera is orthographic, Size 7.5, with a solid background. Use Window > Layouts > Load Layout from File and choose `EditorLayout.wlt` to restore the course layout with a 16:9 Game view.

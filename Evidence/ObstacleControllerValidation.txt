@@ -1,0 +1,32 @@
+PASS: Four linked obstacle instances run in Play mode
+PASS: Obstacle has a uniform random scale within 0.5-2
+PASS: Obstacle floats without downward acceleration
+PASS: Obstacle received a nonzero random starting force
+PASS: Obstacle caches its own Rigidbody2D in Start
+OBSERVED: Obstacle, size=1.490, initial velocity=(1.80, 1.42)
+PASS: Obstacle (1) has a uniform random scale within 0.5-2
+PASS: Obstacle (1) floats without downward acceleration
+PASS: Obstacle (1) received a nonzero random starting force
+PASS: Obstacle (1) caches its own Rigidbody2D in Start
+OBSERVED: Obstacle (1), size=1.049, initial velocity=(-0.34, 1.62)
+PASS: Obstacle (2) has a uniform random scale within 0.5-2
+PASS: Obstacle (2) floats without downward acceleration
+PASS: Obstacle (2) received a nonzero random starting force
+PASS: Obstacle (2) caches its own Rigidbody2D in Start
+OBSERVED: Obstacle (2), size=1.876, initial velocity=(-1.49, 0.05)
+PASS: Obstacle (3) has a uniform random scale within 0.5-2
+PASS: Obstacle (3) floats without downward acceleration
+PASS: Obstacle (3) received a nonzero random starting force
+PASS: Obstacle (3) caches its own Rigidbody2D in Start
+OBSERVED: Obstacle (3), size=1.637, initial velocity=(2.58, -0.47)
+PASS: Instances show visibly different randomized sizes
+PASS: Instances start in different directions
+PASS: Obstacle moves independently during the recording
+PASS: Obstacle (1) moves independently during the recording
+PASS: Obstacle (2) moves independently during the recording
+PASS: Obstacle (3) moves independently during the recording
+PASS: All obstacles remain inside the four collidable borders for the full clip
+PASS: Recorded 240 genuine Play-mode frames at 30 fps (8 seconds)
+PASS: Stopping and starting Play mode generates new random sizes
+PASS: Second Play run starts successfully with the same saved prefab
+RESULT: PASS
