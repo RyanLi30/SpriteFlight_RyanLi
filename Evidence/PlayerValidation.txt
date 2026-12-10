@@ -1,0 +1,29 @@
+PASS: Player has multiple child shapes
+PASS: Saved player starts at (0,-4,0)
+PASS: Compound player uses one parent Rigidbody2D
+PASS: Player floats without gravity
+PASS: Hull has a fitted compound collider
+PASS: LeftFin has a fitted compound collider
+PASS: RightFin has a fitted compound collider
+PASS: Cockpit has a fitted compound collider
+PASS: Explosion template is absent from the saved scene
+PASS: Player references the reusable explosion prefab
+PASS: Explosion is a one-shot particle burst
+PASS: Finished explosion cleans itself up
+PASS: Held mouse input accelerates the player toward the cursor
+PASS: AddForce produces physical velocity
+PASS: Ship smoothly turns to face right
+PASS: Releasing the button stops thrust
+PASS: Player continues drifting after release
+PASS: Changing the cursor direction turns the ship again
+PASS: A real obstacle collision destroys the player and creates exactly one effect
+PASS: Explosion spawns at the player's impact position
+PASS: Explosion emits visible particles in Play mode
+PASS: Obstacle impact was observed during gameplay
+PASS: Particles disappear after their lifetime
+PASS: Destroying the parent also removes every child shape
+PASS: Recorded 240 real Play-mode frames at 30 fps (8 seconds)
+PASS: Restart restores the saved player and clears game-over effects
+PASS: A real border collision also destroys the player
+PASS: Border collision creates one explosion
+RESULT: PASS

@@ -4,6 +4,23 @@ Unity 6000.5.10f1 - Universal 2D
 
 Open `Assets/Scenes/MyGame.unity` and press Play.
 
+## Player, Steering and Game Over
+
+Hold the **left mouse button** in the Game view to turn toward the cursor and apply thrust. Release it to coast. Avoid both the orange obstacles and the borders. Stop and restart Play mode to try again after a collision.
+
+- The cyan ship starts at (0, -4, 0). Its hull, two fins and white cockpit are child sprites of `Player`.
+- One parent Rigidbody2D has Gravity Scale 0. Each child has a fitted PolygonCollider2D.
+- `PlayerController.cs` reads the Unity Input System in `Update()`. `FixedUpdate()` smoothly turns the Rigidbody2D and uses `AddForce`. Thrust Force and Turn Speed can be adjusted in the Inspector.
+- `OnCollisionEnter2D()` creates one `ExplosionEffect` at the impact position, then destroys the player and its children. It responds to both obstacles and borders.
+- The custom particle prefab emits 60 soft round sparks, changes from white to cyan to orange, shrinks and fades, and destroys itself when finished. The saved scene has no explosion template.
+- The controller includes a name/date/purpose header and separate methods for input, movement and collision.
+
+`Evidence/PlayerSetup.png` shows the saved scene. `Evidence/PlayerExplosion.png` shows the impact effect. `Evidence/PlayerGameplay.mp4` is an 8-second, 1280 x 720, 30 fps recording of the Unity Play-mode camera.
+
+`Evidence/PlayerValidation.txt` records 28 passing checks, including held/released mouse input, turning, drift, obstacle and border impacts, one explosion per collision, impact position, particle cleanup and restarting the scene. The repeatable test uses a virtual mouse, temporarily ignores obstacle impacts during the input checks, and positions one obstacle for a controlled collision demonstration. These temporary test changes are not saved to the scene.
+
+Run **Sprite Flight > Test player and record gameplay** to repeat the checks and capture frames in `Temp/PlayerRecording/frames`. The MP4 is encoded from those real gameplay frames. **Set up player and explosion** rebuilds the player and its effect if needed.
+
 ## Obstacle Controller (3.1.3)
 
 Each of the four obstacle prefab instances starts with a new random size and movement direction. Stopping and starting Play mode generates new values.
