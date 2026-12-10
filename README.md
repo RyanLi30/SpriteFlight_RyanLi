@@ -4,6 +4,20 @@ Unity 6000.5.10f1 - Universal 2D
 
 Open `Assets/Scenes/MyGame.unity` and press Play.
 
+## Survival Scoring (3.1.5)
+
+Survive to earn **10 points per second**. The score appears at the top of the screen as a whole number. A collision destroys the ship, shows **GAME OVER**, and freezes the final score. Stop and restart Play mode for a fresh run.
+
+`Game Manager` runs `Assets/Scripts/GameManager.cs`. Separate methods connect the UI, count survival time with `Time.deltaTime`, calculate `Mathf.FloorToInt(elapsedTime * scoreMultiplier)`, and update the display. The multiplier is adjustable in the Inspector. `PlayerController` sets `GameManager.gameOver` at the instant of impact. `Awake()` clears the static flag and score for every new run, including when domain reload is disabled.
+
+`GameUI` uses a real UI Toolkit `UIDocument`, connected to the manager in the saved scene. Its UI Builder layout, theme and Panel Settings are organized in `Assets/UI Toolkit`. The manager uses `rootVisualElement.Q<Label>("scoreLabel")` to update the label. Inline styles give the centered HUD bright text and a dark rounded background. Panel Settings use Scale With Screen Size at a 1280 x 720 reference resolution. The HUD ignores pointer picking so it does not block mouse steering.
+
+**Submission video:** `Evidence/ScoringGameplay.mp4` shows an 8-second run through an actual loss, with the live score and frozen final value. The recorder sends left-mouse input through Unity's Input System and records actual camera and UI Toolkit panel renders. It changes no collision rules, obstacle positions or scoring values for the recording.
+
+`Evidence/ScoringValidation.txt` records 33 passing checks: active scoring, exact integer HUD values, a normal gameplay collision, frozen timer/score after loss, game-over feedback, reset on a second run, and readable centered labels at 1920 x 1080, 1024 x 768 and 800 x 1200. `SurvivalScore.png` and `SurvivalGameOver.png` show the live HUD and the loss screen.
+
+Use **Sprite Flight > Preview score layout in UI Builder** to edit the layout, or **Test scoring and record game to loss** to repeat the checks and record frames under `Temp/ScoringRecording/frames`. Temporary render targets used by the recorder are released afterward; the saved UI still renders normally to the Game view.
+
 ## Player, Steering and Game Over
 
 Hold the **left mouse button** in the Game view to turn toward the cursor and apply thrust. Release it to coast. Avoid both the orange obstacles and the borders. Stop and restart Play mode to try again after a collision.

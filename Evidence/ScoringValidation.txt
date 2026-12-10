@@ -1,0 +1,34 @@
+PASS: Dedicated Game Manager object and component exist
+PASS: Manager references the active scene UIDocument
+PASS: Default survival score is ten points per second
+PASS: GameUI references the organized UILayout UXML asset
+PASS: HUD scales with screen size
+PASS: HUD uses a 1280 x 720 reference resolution
+PASS: Saved HUD renders normally to the Game view
+PASS: Awake resets static game-over state when entering Play mode
+PASS: New run starts with zero survival points
+PASS: Exact scoreLabel query resolves at runtime
+PASS: Game-over notice is hidden during play
+PASS: Survival timer advances during active gameplay
+PASS: Points increase during active gameplay
+PASS: Recording uses actual mouse-controlled physics movement
+PASS: Actual gameplay collision removes the player
+PASS: Game ends with earned survival points
+PASS: Game-over notice appears after the collision
+PASS: Loss also triggers the existing explosion effect
+PASS: Eight-second recording includes gameplay and at least one second after loss
+PASS: Score and elapsed time remain unchanged after game over
+PASS: Every recorded HUD value matches the live integer score
+PASS: Score label is readable and unclipped at 1920x1080
+PASS: Score label stays centered at 1920x1080
+PASS: Score text remains legible at 1920x1080
+PASS: Score label is readable and unclipped at 1024x768
+PASS: Score label stays centered at 1024x768
+PASS: Score text remains legible at 1024x768
+PASS: Score label is readable and unclipped at 800x1200
+PASS: Score label stays centered at 800x1200
+PASS: Score text remains legible at 800x1200
+PASS: Second Play run resets both score and game-over state
+PASS: Second Play run hides the previous game-over notice
+PASS: No runtime errors or null-reference exceptions occurred
+RESULT: PASS

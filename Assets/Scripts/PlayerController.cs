@@ -62,6 +62,7 @@ public class PlayerController : MonoBehaviour
     {
         if (isDestroyed) return;
         isDestroyed = true; // Compound colliders must produce only one explosion.
+        GameManager.gameOver = true; // Freeze survival points on this impact.
         if (explosionEffect != null)
             Instantiate(explosionEffect, transform.position, transform.rotation);
         Destroy(gameObject);
