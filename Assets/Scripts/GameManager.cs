@@ -1,11 +1,14 @@
 /**************************************************************
  * Attached to Game Manager. Counts survival points and updates
- * the UI Toolkit HUD. PlayerController signals when play ends.
- * Ryan Li - December 10, 2026 - v1.0
+ * the UI Toolkit HUD, Restart button and one-shot crash audio.
+ * PlayerController signals when play ends.
+ * Ryan Li - December 10, 2026 - v1.1
  **************************************************************/
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(AudioSource))]
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
@@ -16,6 +19,10 @@ public class GameManager : MonoBehaviour
     private int score;
     private Label scoreText;
     private Label gameOverText;
+    private Button restartButton;
+    private AudioSource audioSource;
+    private bool restartReady;
+    private bool reloading;
 
     public int Score => score;
     public float ElapsedTime => elapsedTime;
@@ -30,6 +37,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         ConnectUI();
         UpdateDisplay();
     }
@@ -37,6 +45,7 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         Scorekeeper();
+        RestartGame();
         UpdateDisplay();
     }
 
@@ -50,6 +59,12 @@ public class GameManager : MonoBehaviour
         }
         scoreText = uiDocument.rootVisualElement.Q<Label>("scoreLabel");
         gameOverText = uiDocument.rootVisualElement.Q<Label>("gameOverLabel");
+        restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
+        if (restartButton != null)
+        {
+            restartButton.style.display = DisplayStyle.None;
+            restartButton.clicked += ReloadScene;
+        }
         if (scoreText == null)
         {
             Debug.LogError("UILayout needs a Label named scoreLabel.", this);
@@ -63,6 +78,27 @@ public class GameManager : MonoBehaviour
         // Ten points per second by default; only display whole points earned.
         elapsedTime += Time.deltaTime;
         score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
+    }
+
+    private void RestartGame()
+    {
+        if (!gameOver || restartReady) return;
+        restartReady = true; // Show the button and play the crash only once.
+        if (restartButton != null) restartButton.style.display = DisplayStyle.Flex;
+        if (audioSource != null && audioSource.clip != null) audioSource.Play();
+    }
+
+    private void ReloadScene()
+    {
+        if (!restartReady || reloading) return;
+        reloading = true;
+        gameOver = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    private void OnDestroy()
+    {
+        if (restartButton != null) restartButton.clicked -= ReloadScene;
     }
 
     private void UpdateDisplay()

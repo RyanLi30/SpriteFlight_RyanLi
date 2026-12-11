@@ -1,13 +1,14 @@
 /**************************************************************
  * Attached to the parent Player GameObject.
  * Hold the left mouse button to turn and thrust toward the cursor.
+ * Thrust audio follows mouse input without overlapping playback.
  * Any collision creates an explosion and removes the whole player.
- * Ryan Li - December 9, 2026 - v1.0
+ * Ryan Li - December 10, 2026 - v1.1
  **************************************************************/
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(AudioSource))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
@@ -17,6 +18,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject explosionEffect;
 
     private Rigidbody2D playerRB;
+    private AudioSource audioSource;
     private Camera gameCamera;
     private Vector2 direction;
     private bool isThrusting;
@@ -25,12 +27,14 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         playerRB = GetComponent<Rigidbody2D>();
+        audioSource = GetComponent<AudioSource>();
         gameCamera = Camera.main;
     }
 
     private void Update()
     {
         ReadMouseInput();
+        UpdateThrusterAudio();
     }
 
     private void FixedUpdate()
@@ -47,6 +51,17 @@ public class PlayerController : MonoBehaviour
         if (offset.sqrMagnitude < .01f) return;
         direction = offset.normalized;
         isThrusting = true;
+    }
+
+    private void UpdateThrusterAudio()
+    {
+        if (audioSource == null) return;
+        if (isThrusting && !isDestroyed && !GameManager.gameOver)
+        {
+            // Do not start a second copy while this clip is already playing.
+            if (!audioSource.isPlaying) audioSource.Play();
+        }
+        else if (audioSource.isPlaying) audioSource.Stop();
     }
 
     private void MovePlayerToMouse()

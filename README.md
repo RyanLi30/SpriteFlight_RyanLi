@@ -4,9 +4,23 @@ Unity 6000.5.10f1 - Universal 2D
 
 Open `Assets/Scenes/MyGame.unity` and press Play.
 
+## Audio and Restart Loop (3.1.6)
+
+After a collision, press the centered **RESTART** button to play again. It reloads the active scene, restores the ship, clears the score and hides the game-over UI. It works with a mouse click or keyboard submit when focused.
+
+`GameManager` queries the exact `RestartButton` name, hides it with `DisplayStyle.None`, and reveals it with `DisplayStyle.Flex`. A `restartReady` flag makes the reveal and explosion sound happen once. Its `clicked` event calls `ReloadScene()`, which resets `gameOver` and uses `SceneManager.LoadScene()`. The callback is removed when its manager is destroyed.
+
+Downloaded audio is organized in `Assets/Audio`, with source links and the pack licenses. The course's Google Drive audio links were unavailable to the connected account, so equivalent CC0 music and sounds from Kenney are used. The **Music Manager** has a looping, play-on-awake 2D source at volume 0.22. The **Player** has a non-looping thruster source at 0.35: holding left mouse plays it only if it is not already playing, and releasing stops it. The **Game Manager** plays its non-looping explosion source at 0.65 once on game over, so the sound survives destruction of the ship.
+
+**Submission video:** `Evidence/AudioRestartGameplay.mp4` includes real gameplay, loss, the Restart button being activated, and a fresh run, with the actual Unity audio mix. Camera and UI Toolkit frames are timed against captured audio samples to keep sound and picture synchronized. The repeatable recorder uses Input System mouse events, then activates the visible Button with a UI Toolkit navigation-submit event; it never calls the scene reload method directly or changes collision rules.
+
+`Evidence/AudioRestartValidation.txt` records 32 passing checks, including source setup, thruster press/release/resume, one crash sound, score freeze, button visibility, a real scene reload, reset score/player/UI, no duplicate sources/listeners, and an audible unclipped recording. `AudioRestartGameOver.png` and `AudioRestartFreshRun.png` show the loss and restarted states.
+
+Use **Sprite Flight > Set up audio and restart** to restore source settings. Use **Test and record audio restart loop** to repeat the checks and capture genuine frames, audio and timing under `Temp/AudioRestartRecording` (ignored by Git). The recording temporarily routes the UI to a render texture and audio to Unity AudioRenderer, then restores normal screen and speaker output.
+
 ## Survival Scoring (3.1.5)
 
-Survive to earn **10 points per second**. The score appears at the top of the screen as a whole number. A collision destroys the ship, shows **GAME OVER**, and freezes the final score. Stop and restart Play mode for a fresh run.
+Survive to earn **10 points per second**. The score appears at the top of the screen as a whole number. A collision destroys the ship, shows **GAME OVER**, and freezes the final score. Use RESTART for a fresh run.
 
 `Game Manager` runs `Assets/Scripts/GameManager.cs`. Separate methods connect the UI, count survival time with `Time.deltaTime`, calculate `Mathf.FloorToInt(elapsedTime * scoreMultiplier)`, and update the display. The multiplier is adjustable in the Inspector. `PlayerController` sets `GameManager.gameOver` at the instant of impact. `Awake()` clears the static flag and score for every new run, including when domain reload is disabled.
 
@@ -20,7 +34,7 @@ Use **Sprite Flight > Preview score layout in UI Builder** to edit the layout, o
 
 ## Player, Steering and Game Over
 
-Hold the **left mouse button** in the Game view to turn toward the cursor and apply thrust. Release it to coast. Avoid both the orange obstacles and the borders. Stop and restart Play mode to try again after a collision.
+Hold the **left mouse button** in the Game view to turn toward the cursor and apply thrust. Release it to coast. Avoid both the orange obstacles and the borders. Press RESTART to try again after a collision.
 
 - The cyan ship starts at (0, -4, 0). Its hull, two fins and white cockpit are child sprites of `Player`.
 - One parent Rigidbody2D has Gravity Scale 0. Each child has a fitted PolygonCollider2D.

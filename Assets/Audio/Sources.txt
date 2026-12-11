@@ -1,0 +1,8 @@
+Downloaded audio by Kenney (CC0), December 10, 2026.
+BackgroundMusic.ogg: Music Jingles / Audio/8-Bit jingles/jingles_NES00.ogg
+https://kenney.nl/assets/music-jingles
+Thruster.ogg: Sci-fi Sounds / Audio/spaceEngineSmall_000.ogg
+Explosion.ogg: Sci-fi Sounds / Audio/explosionCrunch_000.ogg
+https://kenney.nl/assets/sci-fi-sounds
+The pack license files are included alongside the clips.
+The course's Google Drive clips required a sign-in unavailable to the connected Drive account, so these downloaded CC0 clips provide the same music/thrust/explosion roles.

@@ -1,0 +1,34 @@
+PASS: Music Manager has an assigned audio clip
+PASS: Music Manager uses a balanced 2D audio volume
+PASS: Music Manager has the requested awake/loop settings
+PASS: Player has an assigned audio clip
+PASS: Player uses a balanced 2D audio volume
+PASS: Player has the requested awake/loop settings
+PASS: Game Manager has an assigned audio clip
+PASS: Game Manager uses a balanced 2D audio volume
+PASS: Game Manager has the requested awake/loop settings
+PASS: Named RestartButton is hidden at startup
+PASS: Background music starts automatically
+PASS: Effects are silent before player input
+PASS: Unity main-mix audio recording starts
+PASS: Thruster sound plays while left mouse is held
+PASS: Releasing left mouse stops the thruster
+PASS: Pressing again resumes the thruster without overlapping sources
+PASS: Normal gameplay collision destroys the ship
+PASS: Loss reveals the styled Restart button
+PASS: Game Manager plays the explosion sound once
+PASS: Background music continues through game over
+PASS: restartReady guard prevents repeated explosion playback
+PASS: Restart reloads the scene and resets score and gameOver
+PASS: Restart creates a fresh player at its starting position
+PASS: Restart hides the button again
+PASS: Restart starts music and leaves effects stopped
+PASS: Restart creates no duplicate listeners or sound sources
+PASS: Recording shows play, a loss, button activation, and a fresh run
+PASS: Recording covers thrust on, release, and resume
+PASS: Recorded more than six seconds of genuine Unity mixed audio
+PASS: Recorded audio is audible and does not clip
+PASS: Fresh run earns points again after restart
+PASS: No runtime errors or null references occurred
+AUDIO: 48000 Hz, 2 channels, 6.272 seconds, peak 0.3776
+RESULT: PASS
